@@ -1,0 +1,70 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters. Adjust them!
+#--------------------------------------------------------------------------------------------
+
+# Camera Calibratingtion and distortion parameters (OpenCV) 
+Camera.fx: 907.9436803454166  # 869.5016
+Camera.fy: 907.9436803454166  # 868.7420
+Camera.cx: 640.5  # 645.2511 
+Camera.cy: 512.5  # 521.4097
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.width: 1280  
+Camera.height: 1024   
+
+# Camera frames per second 
+Camera.fps: 10 #debugx for viewing: orginal:10;
+
+# IR projector baseline times fx (aprox.) 10  baseline = 50
+Camera.bf: 47.899
+# bf = baseline (in meters) * fx, Horizon and MVC 的 baseline = 50 mm 0.277302
+
+# Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
+Camera.RGB: 1
+
+# Close/Far threshold. Baseline times.  12000
+ThDepth: 2000   # 2600 1000 800 650 500 350 200 100 #2600
+# Deptmap values factor  
+DepthMapFactor: 1000.0  # debugx:1000mm对应1m,这样尺度才对; #1000.0;//实际的为什么是3.89?
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 4000 #1800(weight 100000;100)(start id:1000;3700)
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+# You can lower these values if your images have low contrast			
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500
+
+PointCloudMapping.Resolution: 0.1 #0.01
+meank: 50
+thresh: 1.0 #2.0
+
+
+
